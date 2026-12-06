@@ -47,13 +47,13 @@ export default function AuthNavigation() {
     return (
       <>
         <li className={css.navigationItem}>
-          <Link href="/sign-up" className={css.navigationLink}>
+          <Link href="/sign-up" className={css.navigationLink} prefetch={false}>
             Register
           </Link>
         </li>
 
         <li className={css.navigationItem}>
-          <Link href="/sign-in" className={css.navigationLink}>
+          <Link href="/sign-in" className={css.navigationLink} prefetch={false}>
             Login
           </Link>
         </li>
@@ -64,7 +64,7 @@ export default function AuthNavigation() {
   return (
     <>
       <li className={css.navigationItem}>
-        <Link href="/profile" className={css.navigationLink}>
+        <Link href="/profile" className={css.navigationLink} prefetch={false}>
           Profile
         </Link>
       </li>

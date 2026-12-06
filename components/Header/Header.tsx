@@ -18,7 +18,9 @@ const Header = () => {
           </li>
 
           <li>
-            <Link href="/notes/filter/all">Notes</Link>
+            <Link href="/notes/filter/all" prefetch={false}>
+              Notes
+            </Link>
           </li>
 
           <AuthNavigation />

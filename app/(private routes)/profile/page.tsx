@@ -7,6 +7,8 @@ import type { User } from '@/types/user';
 
 import css from './ProfilePage.module.css';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Profile | NoteHub',
   description: 'View your NoteHub profile information.',
