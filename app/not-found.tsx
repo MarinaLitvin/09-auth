@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import css from '@/components/Home/Home.module.css';
+import css from './Home.module.css';
 import NotFoundRedirect from '@/components/NotFoundRedirect/NotFoundRedirect';
 
 export const metadata: Metadata = {

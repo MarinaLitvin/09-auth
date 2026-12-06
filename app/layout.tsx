@@ -36,9 +36,10 @@ export const metadata: Metadata = {
 
 type RootLayoutProps = Readonly<{
   children: React.ReactNode;
+  modal: React.ReactNode;
 }>;
 
-export default function RootLayout({ children }: RootLayoutProps) {
+export default function RootLayout({ children, modal }: RootLayoutProps) {
   return (
     <html lang="en" className={roboto.variable}>
       <body className={roboto.className}>
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           <AuthProvider>
             <Header />
             {children}
+            {modal}
             <Footer />
           </AuthProvider>
         </TanStackProvider>

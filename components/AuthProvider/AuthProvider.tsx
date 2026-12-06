@@ -29,7 +29,7 @@ export default function AuthProvider({ children }: AuthProviderProps) {
           if (cancelled) return;
 
           useAuthStore.getState().setUser(user);
-        } else {
+        } else if (!useAuthStore.getState().isAuthenticated) {
           useAuthStore.getState().clearIsAuthenticated();
         }
       } catch {

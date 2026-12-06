@@ -1,0 +1,138 @@
+.
+./.env
+./.git
+./.gitignore
+./.next
+./.prettierrc.json
+./app
+./app/(auth routes)
+./app/(auth routes)/layout.tsx
+./app/(auth routes)/sign-in
+./app/(auth routes)/sign-in/page.tsx
+./app/(auth routes)/sign-in/SignInPage.module.css
+./app/(auth routes)/sign-up
+./app/(auth routes)/sign-up/page.tsx
+./app/(auth routes)/sign-up/SignUpPage.module.css
+./app/(private routes)
+./app/(private routes)/@modal
+./app/(private routes)/@modal/(.)notes
+./app/(private routes)/@modal/(.)notes/[id]
+./app/(private routes)/@modal/(.)notes/[id]/NotePreview.client.tsx
+./app/(private routes)/@modal/(.)notes/[id]/page.tsx
+./app/(private routes)/@modal/default.tsx
+./app/(private routes)/layout.tsx
+./app/(private routes)/notes
+./app/(private routes)/notes/[id]
+./app/(private routes)/notes/[id]/error.tsx
+./app/(private routes)/notes/[id]/NoteDetails.client.tsx
+./app/(private routes)/notes/[id]/page.tsx
+./app/(private routes)/notes/action
+./app/(private routes)/notes/action/create
+./app/(private routes)/notes/action/create/CreateNote.module.css
+./app/(private routes)/notes/action/create/page.tsx
+./app/(private routes)/notes/filter
+./app/(private routes)/notes/filter/[...slug]
+./app/(private routes)/notes/filter/[...slug]/error.tsx
+./app/(private routes)/notes/filter/[...slug]/Notes.client.tsx
+./app/(private routes)/notes/filter/[...slug]/NotesPage.module.css
+./app/(private routes)/notes/filter/[...slug]/page.tsx
+./app/(private routes)/notes/filter/@sidebar
+./app/(private routes)/notes/filter/@sidebar/default.tsx
+./app/(private routes)/notes/filter/@sidebar/SidebarNotes.module.css
+./app/(private routes)/notes/filter/layout.tsx
+./app/(private routes)/notes/filter/LayoutNotes.module.css
+./app/(private routes)/profile
+./app/(private routes)/profile/page.tsx
+./app/api
+./app/api/_utils
+./app/api/_utils/utils.ts
+./app/api/api.ts
+./app/api/auth
+./app/api/auth/login
+./app/api/auth/login/route.ts
+./app/api/auth/logout
+./app/api/auth/logout/route.ts
+./app/api/auth/register
+./app/api/auth/register/route.ts
+./app/api/auth/session
+./app/api/auth/session/route.ts
+./app/api/notes
+./app/api/notes/[id]
+./app/api/notes/[id]/route.ts
+./app/api/notes/route.ts
+./app/api/users
+./app/api/users/me
+./app/api/users/me/route.ts
+./app/globals.css
+./app/layout.tsx
+./app/loading.tsx
+./app/not-found.tsx
+./app/page.module.css
+./app/page.tsx
+./components
+./components/AuthForm
+./components/AuthForm/AuthForm.module.css
+./components/AuthForm/AuthForm.tsx
+./components/AuthNavigation
+./components/AuthNavigation/AuthNavigation.module.css
+./components/AuthNavigation/AuthNavigation.tsx
+./components/AuthProvider
+./components/AuthProvider/AuthProvider.tsx
+./components/Footer
+./components/Footer/Footer.module.css
+./components/Footer/Footer.tsx
+./components/Header
+./components/Header/Header.module.css
+./components/Header/Header.tsx
+./components/Home
+./components/Home/Home.module.css
+./components/Modal
+./components/Modal/Modal.module.css
+./components/Modal/Modal.tsx
+./components/NoteDetails
+./components/NoteDetails/NoteDetails.module.css
+./components/NoteDetails/NoteDetails.tsx
+./components/NoteForm
+./components/NoteForm/NoteForm.module.css
+./components/NoteForm/NoteForm.tsx
+./components/NoteList
+./components/NoteList/NoteList.module.css
+./components/NoteList/NoteList.tsx
+./components/NotFoundRedirect
+./components/NotFoundRedirect/NotFoundRedirect.tsx
+./components/Pagination
+./components/Pagination/Pagination.module.css
+./components/Pagination/Pagination.tsx
+./components/SearchBox
+./components/SearchBox/SearchBox.module.css
+./components/SearchBox/SearchBox.tsx
+./components/TanStackProvider
+./components/TanStackProvider/TanStackProvider.tsx
+./eslint.config.mjs
+./lib
+./lib/api
+./lib/api/api.ts
+./lib/api/clientApi.ts
+./lib/api/serverApi.ts
+./lib/store
+./lib/store/authStore.ts
+./lib/store/noteStore.ts
+./next-env.d.ts
+./next.config.ts
+./node_modules
+./package-lock.json
+./package.json
+./project-structure.txt
+./proxy.ts
+./public
+./public/file.svg
+./public/globe.svg
+./public/next.svg
+./public/vercel.svg
+./public/window.svg
+./README.md
+./tsconfig.json
+./tsconfig.tsbuildinfo
+./types
+./types/note.ts
+./types/user.ts
