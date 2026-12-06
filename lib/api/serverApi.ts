@@ -72,11 +72,21 @@ export async function checkSession(): Promise<User | null> {
 export async function getMe(): Promise<User> {
   const cookieHeader = await getCookieHeader();
 
-  const { data } = await serverApi.get<User>('/users/me', {
-    headers: {
-      Cookie: cookieHeader,
-    },
-  });
+  console.log('SERVER getMe: started');
+  console.log('SERVER getMe: cookies present', Boolean(cookieHeader));
 
-  return data;
+  try {
+    const { data } = await serverApi.get<User>('/users/me', {
+      headers: {
+        Cookie: cookieHeader,
+      },
+    });
+
+    console.log('SERVER getMe: success');
+
+    return data;
+  } catch (error) {
+    console.error('SERVER getMe: failed', error);
+    throw error;
+  }
 }
