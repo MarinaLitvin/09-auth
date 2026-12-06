@@ -1,4 +1,4 @@
-export type NoteTag = "Todo" | "Work" | "Personal" | "Meeting" | "Shopping";
+export type NoteTag = 'Todo' | 'Work' | 'Personal' | 'Meeting' | 'Shopping';
 
 export interface Note {
   id: string;
@@ -7,4 +7,15 @@ export interface Note {
   tag: NoteTag;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface FetchNotesParams {
+  page: number;
+  search?: string;
+  tag?: NoteTag | 'all' | string;
+}
+
+export interface FetchNotesResponse {
+  notes: Note[];
+  totalPages: number;
 }

@@ -1,11 +1,11 @@
-import Link from "next/link";
+import Link from 'next/link';
 
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-import type { Note } from "../../types/note";
-import { deleteNote } from "../../lib/api";
+import type { Note } from '../../types/note';
+import { deleteNote } from '../../lib/api/clientApi';
 
-import css from "./NoteList.module.css";
+import css from './NoteList.module.css';
 
 interface NoteListProps {
   notes: Note[];
@@ -17,13 +17,13 @@ export default function NoteList({ notes }: NoteListProps) {
   const deleteMutation = useMutation({
     mutationFn: (id: string) => deleteNote(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["notes"] });
+      queryClient.invalidateQueries({ queryKey: ['notes'] });
     },
   });
 
   return (
     <ul className={css.list}>
-      {notes.map((note) => (
+      {notes.map(note => (
         <li className={css.listItem} key={note.id}>
           <h2 className={css.title}>{note.title}</h2>
 
@@ -40,7 +40,7 @@ export default function NoteList({ notes }: NoteListProps) {
               onClick={() => deleteMutation.mutate(note.id)}
               disabled={deleteMutation.isPending}
             >
-              {deleteMutation.isPending ? "Deleting..." : "Delete"}
+              {deleteMutation.isPending ? 'Deleting...' : 'Delete'}
             </button>
           </div>
         </li>
