@@ -1,13 +1,8 @@
-import axios from 'axios';
+import { nextServer } from './api';
 import { cookies } from 'next/headers';
 
 import type { Note, FetchNotesParams, FetchNotesResponse } from '@/types/note';
 import type { User } from '@/types/user';
-
-const serverApi = axios.create({
-  baseURL: 'https://notehub-api.goit.study',
-  withCredentials: true,
-});
 
 async function getCookieHeader(): Promise<string> {
   const cookieStore = await cookies();
@@ -26,7 +21,7 @@ export async function fetchNotes({
 
   const normalizedTag = !tag || tag === 'all' ? undefined : tag;
 
-  const { data } = await serverApi.get<FetchNotesResponse>('/notes', {
+  const { data } = await nextServer.get<FetchNotesResponse>('/notes', {
     params: {
       page,
       perPage: 12,
@@ -44,7 +39,7 @@ export async function fetchNotes({
 export async function fetchNoteById(id: string): Promise<Note> {
   const cookieHeader = await getCookieHeader();
 
-  const { data } = await serverApi.get<Note>(`/notes/${id}`, {
+  const { data } = await nextServer.get<Note>(`/notes/${id}`, {
     headers: {
       Cookie: cookieHeader,
     },
@@ -55,22 +50,20 @@ export async function fetchNoteById(id: string): Promise<Note> {
 
 // ---------- Authentication ----------
 
-export async function checkSession(): Promise<User | null> {
-  const cookieHeader = await getCookieHeader();
+export async function checkSession(cookieHeader?: string) {
+  const requestCookieHeader = cookieHeader ?? (await getCookieHeader());
 
-  const { data } = await serverApi.get<User | null>('/auth/session', {
+  return nextServer.get<User | { success: boolean } | null>('/auth/session', {
     headers: {
-      Cookie: cookieHeader,
+      Cookie: requestCookieHeader,
     },
   });
-
-  return data ?? null;
 }
 
 export async function getMe(): Promise<User> {
   const cookieHeader = await getCookieHeader();
 
-  const { data } = await serverApi.get<User>('/users/me', {
+  const { data } = await nextServer.get<User>('/users/me', {
     headers: {
       Cookie: cookieHeader,
     },
