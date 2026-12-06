@@ -1,9 +1,15 @@
+import axios from 'axios';
 import { cookies } from 'next/headers';
 
 import type { Note, FetchNotesParams, FetchNotesResponse } from '@/types/note';
 import type { User } from '@/types/user';
 
-import { nextServer } from './api';
+const serverApi = axios.create({
+  baseURL: process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}/api`
+    : 'http://localhost:3000/api',
+  withCredentials: true,
+});
 
 async function getCookieHeader(): Promise<string> {
   const cookieStore = await cookies();
@@ -22,7 +28,7 @@ export async function fetchNotes({
 
   const normalizedTag = !tag || tag === 'all' ? undefined : tag;
 
-  const { data } = await nextServer.get<FetchNotesResponse>('/notes', {
+  const { data } = await serverApi.get<FetchNotesResponse>('/notes', {
     params: {
       page,
       perPage: 12,
@@ -40,7 +46,7 @@ export async function fetchNotes({
 export async function fetchNoteById(id: string): Promise<Note> {
   const cookieHeader = await getCookieHeader();
 
-  const { data } = await nextServer.get<Note>(`/notes/${id}`, {
+  const { data } = await serverApi.get<Note>(`/notes/${id}`, {
     headers: {
       Cookie: cookieHeader,
     },
@@ -54,7 +60,7 @@ export async function fetchNoteById(id: string): Promise<Note> {
 export async function checkSession(): Promise<User | null> {
   const cookieHeader = await getCookieHeader();
 
-  const { data } = await nextServer.get<User | null>('/auth/session', {
+  const { data } = await serverApi.get<User | null>('/auth/session', {
     headers: {
       Cookie: cookieHeader,
     },
@@ -66,7 +72,7 @@ export async function checkSession(): Promise<User | null> {
 export async function getMe(): Promise<User> {
   const cookieHeader = await getCookieHeader();
 
-  const { data } = await nextServer.get<User>('/users/me', {
+  const { data } = await serverApi.get<User>('/users/me', {
     headers: {
       Cookie: cookieHeader,
     },
