@@ -5,9 +5,7 @@ import type { Note, FetchNotesParams, FetchNotesResponse } from '@/types/note';
 import type { User } from '@/types/user';
 
 const serverApi = axios.create({
-  baseURL: process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}/api`
-    : 'http://localhost:3000/api',
+  baseURL: 'https://notehub-api.goit.study',
   withCredentials: true,
 });
 
@@ -72,21 +70,11 @@ export async function checkSession(): Promise<User | null> {
 export async function getMe(): Promise<User> {
   const cookieHeader = await getCookieHeader();
 
-  console.log('SERVER getMe: started');
-  console.log('SERVER getMe: cookies present', Boolean(cookieHeader));
+  const { data } = await serverApi.get<User>('/users/me', {
+    headers: {
+      Cookie: cookieHeader,
+    },
+  });
 
-  try {
-    const { data } = await serverApi.get<User>('/users/me', {
-      headers: {
-        Cookie: cookieHeader,
-      },
-    });
-
-    console.log('SERVER getMe: success');
-
-    return data;
-  } catch (error) {
-    console.error('SERVER getMe: failed', error);
-    throw error;
-  }
+  return data;
 }
